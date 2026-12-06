@@ -707,7 +707,8 @@
       color: var(--emerald-dark);
     }
 
-    .product-info .quick-add {
+    .product-info .quick-add,
+    .product-info .read-price {
       grid-column: 1 / -1;
       min-height: 38px;
       border: 1px solid var(--emerald-dark);
@@ -721,7 +722,8 @@
       transition: background 160ms ease, color 160ms ease;
     }
 
-    .product-info .quick-add:hover {
+    .product-info .quick-add:hover,
+    .product-info .read-price:hover {
       background: var(--emerald-dark);
       color: var(--white);
     }
@@ -945,18 +947,6 @@
       margin-top: 8px;
       color: #887e89;
       font-size: 12px;
-    }
-
-    .review-sample-label {
-      display: inline-block;
-      margin: 0 0 7px;
-      padding: 5px 8px;
-      background: var(--gold);
-      color: var(--purple-dark);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
     }
 
     .review-form {
@@ -1522,6 +1512,289 @@
       color: #f7edf2;
     }
 
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 1000;
+      transform: translateY(-140%);
+      padding: 12px 16px;
+      border-radius: 4px;
+      background: #fff;
+      color: #171217;
+      font-weight: 800;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .sr-live {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid #006dd6;
+      outline-offset: 3px;
+    }
+
+    .settings-button {
+      width: 44px;
+      height: 44px;
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border: 1px solid rgba(89, 48, 110, 0.22);
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--purple-dark);
+      cursor: pointer;
+    }
+
+    .settings-button:hover {
+      background: var(--gold);
+    }
+
+    .settings-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(21, 12, 22, 0.42);
+    }
+
+    .settings-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 100;
+      width: min(390px, calc(100% - 24px));
+      height: 100dvh;
+      overflow-y: auto;
+      padding: 24px;
+      border-left: 1px solid rgba(89, 48, 110, 0.16);
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: -12px 0 40px rgba(45, 37, 48, 0.18);
+    }
+
+    .settings-panel[hidden],
+    .settings-backdrop[hidden] {
+      display: none;
+    }
+
+    .settings-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .settings-header h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+    }
+
+    .settings-close {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(89, 48, 110, 0.22);
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .settings-group {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 20px;
+      padding: 16px 0;
+      border: 0;
+      border-top: 1px solid rgba(89, 48, 110, 0.12);
+    }
+
+    .settings-group legend {
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .theme-options,
+    .text-options,
+    .speech-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .setting-choice,
+    .setting-toggle,
+    .setting-action {
+      min-height: 44px;
+      border: 1px solid rgba(89, 48, 110, 0.22);
+      border-radius: 6px;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .setting-choice {
+      flex: 1;
+      min-width: 92px;
+      padding: 0 10px;
+    }
+
+    .setting-choice[aria-pressed="true"] {
+      border-color: var(--emerald);
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .setting-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+    }
+
+    .setting-toggle[aria-pressed="true"] {
+      border-color: var(--emerald);
+      background: #e2f3eb;
+      color: var(--emerald-dark);
+    }
+
+    .setting-action {
+      flex: 1;
+      min-width: 130px;
+      padding: 0 12px;
+    }
+
+    .setting-status {
+      min-height: 20px;
+      color: #776b78;
+      font-size: 13px;
+    }
+
+    body.dark-mode {
+      --cream: #17141a;
+      --ink: #f7f1f7;
+      --white: #211d25;
+      --purple: #efadd0;
+      --purple-dark: #f2c1d7;
+      background: #17141a;
+      color: #f7f1f7;
+    }
+
+    body.dark-mode .nav,
+    body.dark-mode .settings-panel,
+    body.dark-mode .settings-button,
+    body.dark-mode .settings-close,
+    body.dark-mode .setting-choice,
+    body.dark-mode .setting-toggle,
+    body.dark-mode .setting-action,
+    body.dark-mode .consent-dialog,
+    body.dark-mode .product-card,
+    body.dark-mode .fact,
+    body.dark-mode .review-card,
+    body.dark-mode .summary,
+    body.dark-mode .payment-form,
+    body.dark-mode .empty-cart,
+    body.dark-mode .recommendation-card {
+      background: #211d25;
+      color: #f7f1f7;
+    }
+
+    body.dark-mode .menu-controls,
+    body.dark-mode .menu-search input,
+    body.dark-mode .menu-sort select,
+    body.dark-mode .payment-form input,
+    body.dark-mode .review-form input,
+    body.dark-mode .review-form select,
+    body.dark-mode .review-form textarea {
+      background: #17141a;
+      color: #fff;
+      border-color: #5f5665;
+    }
+
+    body.dark-mode .setting-toggle[aria-pressed="true"] {
+      background: #1b4d3b;
+      color: #fff;
+    }
+
+    body.dark-mode .fact span,
+    body.dark-mode .detail-description,
+    body.dark-mode .menu-results,
+    body.dark-mode .setting-status,
+    body.dark-mode .cart-reward-note,
+    body.dark-mode .review-intro {
+      color: #d8d0da;
+    }
+
+    body.high-contrast {
+      --ink: #000;
+      --purple-dark: #4b0066;
+    }
+
+    body.high-contrast a,
+    body.high-contrast button,
+    body.high-contrast input,
+    body.high-contrast select,
+    body.high-contrast textarea {
+      font-weight: 800;
+    }
+
+    body.high-contrast :focus-visible {
+      outline: 4px solid #005fcc;
+      outline-offset: 4px;
+    }
+
+    body.text-large {
+      font-size: 112%;
+    }
+
+    body.text-large h1,
+    body.text-large h2,
+    body.text-large h3,
+    body.text-large p,
+    body.text-large label,
+    body.text-large button,
+    body.text-large input,
+    body.text-large select,
+    body.text-large textarea,
+    body.text-large a {
+      line-height: 1.55;
+    }
+
+    body.text-large p,
+    body.text-large .detail-description,
+    body.text-large .review-intro,
+    body.text-large .cart-reward-note,
+    body.text-large label {
+      font-size: 18px;
+    }
+
+    body.reduced-motion *,
+    body.reduced-motion *::before,
+    body.reduced-motion *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+
     @media (max-width: 980px) {
       .mobile-menu-toggle {
         display: inline-flex;
@@ -1789,6 +2062,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
   <div class="announcement">Fresh from the oven every morning</div>
 
   <header class="nav">
@@ -1800,7 +2074,6 @@
         <a href="#menu">Menu</a>
         <a href="#favorites">Saved <span class="saved-nav-count" id="favoriteCount">0</span></a>
         <a href="#rewards">Crumbs <span class="saved-nav-count" id="breadCrumbCount">0</span></a>
-        <a href="#story">Our Story</a>
         <a href="#about">About Us</a>
         <a href="#reviews">Reviews</a>
       </nav>
@@ -1811,6 +2084,9 @@
       </a>
 
       <div class="nav-actions">
+        <button class="settings-button" id="settingsButton" type="button" aria-label="Open accessibility settings" aria-haspopup="dialog" aria-controls="settingsPanel" aria-expanded="false">
+          <span aria-hidden="true">⚙</span>
+        </button>
         <a class="cart" href="#cart" aria-label="View cart">
           <span>Cart</span>
           <span class="cart-count" id="cartCount">0</span>
@@ -1820,7 +2096,62 @@
     </div>
   </header>
 
-  <main>
+  <div class="settings-backdrop" id="settingsBackdrop" hidden></div>
+  <aside class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+    <div class="settings-header">
+      <h2 id="settingsTitle">Accessibility &amp; Settings</h2>
+      <button class="settings-close" id="settingsClose" type="button" aria-label="Close settings">×</button>
+    </div>
+
+    <fieldset class="settings-group">
+      <legend>Display theme</legend>
+      <div class="theme-options">
+        <button class="setting-choice" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button class="setting-choice" type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        <button class="setting-choice" type="button" data-theme-choice="system" aria-pressed="false">System</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="settings-group">
+      <legend>Reading preferences</legend>
+      <div class="text-options">
+        <button class="setting-choice" type="button" data-text-choice="normal" aria-pressed="false">Normal text</button>
+        <button class="setting-choice" type="button" data-text-choice="large" aria-pressed="false">Large text</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="settings-group">
+      <legend>Accessibility</legend>
+      <button class="setting-toggle" id="contrastToggle" type="button" aria-pressed="false">
+        <span>High contrast</span><span aria-hidden="true">◯</span>
+      </button>
+      <button class="setting-toggle" id="motionToggle" type="button" aria-pressed="false">
+        <span>Reduce motion</span><span aria-hidden="true">◯</span>
+      </button>
+    </fieldset>
+
+    <fieldset class="settings-group">
+      <legend>Speaking mode</legend>
+      <button class="setting-toggle" id="speakingToggle" type="button" aria-pressed="false">
+        <span>Enable speaking mode</span><span aria-hidden="true">◯</span>
+      </button>
+      <button class="setting-toggle" id="focusSpeechToggle" type="button" aria-pressed="false">
+        <span>Read focused items aloud</span><span aria-hidden="true">◯</span>
+      </button>
+      <div class="speech-options">
+        <button class="setting-action" id="readPageButton" type="button">Read this page</button>
+        <button class="setting-action" id="stopSpeechButton" type="button">Stop speaking</button>
+      </div>
+      <label for="speechRate">Speaking speed</label>
+      <input id="speechRate" type="range" min="0.7" max="1.5" step="0.1" value="1">
+      <p class="setting-status" id="speechStatus" role="status" aria-live="polite"></p>
+    </fieldset>
+
+    <button class="setting-action" id="resetSettingsButton" type="button">Reset all settings</button>
+  </aside>
+  <div id="settingsAnnouncement" class="sr-live" aria-live="polite"></div>
+
+  <main id="mainContent" tabindex="-1">
     <section class="view active" id="homeView">
     <div class="hero">
       <div class="hero-copy">
@@ -1839,6 +2170,19 @@
         <div class="hero-badge">Made fresh<span>Every day</span></div>
       </div>
     </div>
+    <section class="story" id="storyView">
+      <div class="shell story-grid">
+        <div class="story-image">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85" alt="Fresh Italian bread loaves">
+        </div>
+        <div class="story-copy">
+          <div class="eyebrow">From our ovens</div>
+          <h2>Big batches. Big stupid.</h2>
+          <p>We believe the best things come from honest ingredients and a little patience. Every loaf, tart, and cake is made by hand, with care and plenty of joy.</p>
+          <a class="btn" href="#about">Meet the Bakers</a>
+        </div>
+      </div>
+    </section>
     </section>
 
     <section class="view favorites" id="menuView">
@@ -2095,6 +2439,90 @@
               <div class="price">$6</div>
             </div>
           </article>
+
+          <article class="product-card" data-product="banana-bread" data-category="bake" role="link" tabindex="0">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1606502973842-f64bc2788b01?auto=format&fit=crop&w=900&q=85" alt="Fresh banana bread">
+              <span class="tag">Freshly sliced</span>
+            </div>
+            <div class="product-info">
+              <div>
+                <h3>Honey Banana Bread</h3>
+                <p>Ripe banana, honey &amp; walnuts</p>
+              </div>
+              <div class="price">$5</div>
+            </div>
+          </article>
+
+          <article class="product-card" data-product="cinnamon-sugar-donut" data-category="bake" role="link" tabindex="0">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=85" alt="Cinnamon sugar donuts">
+              <span class="tag">Made in house</span>
+            </div>
+            <div class="product-info">
+              <div>
+                <h3>Cinnamon Sugar Donut</h3>
+                <p>Soft dough &amp; cinnamon sugar</p>
+              </div>
+              <div class="price">$4</div>
+            </div>
+          </article>
+
+          <article class="product-card" data-product="spinach-feta-pastry" data-category="bake" role="link" tabindex="0">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=900&q=85" alt="Golden savory pastry">
+              <span class="tag">Savory favorite</span>
+            </div>
+            <div class="product-info">
+              <div>
+                <h3>Spinach Feta Swirl</h3>
+                <p>Spinach, feta &amp; flaky pastry</p>
+              </div>
+              <div class="price">$7</div>
+            </div>
+          </article>
+
+          <article class="product-card" data-product="peach-iced-tea" data-category="drink" role="link" tabindex="0">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=85" alt="Peach iced tea">
+              <span class="tag">Fresh brewed</span>
+            </div>
+            <div class="product-info">
+              <div>
+                <h3>Peach Garden Iced Tea</h3>
+                <p>Black tea, peach &amp; citrus</p>
+              </div>
+              <div class="price">$5</div>
+            </div>
+          </article>
+
+          <article class="product-card" data-product="mocha-frappe" data-category="drink" role="link" tabindex="0">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=900&q=85" alt="Chocolate mocha frappe">
+              <span class="tag">Blended cold</span>
+            </div>
+            <div class="product-info">
+              <div>
+                <h3>Chocolate Mocha Frappe</h3>
+                <p>Espresso, cocoa &amp; whipped cream</p>
+              </div>
+              <div class="price">$7</div>
+            </div>
+          </article>
+
+          <article class="product-card" data-product="berry-lemonade" data-category="drink" role="link" tabindex="0">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1523677011781-c91d1bbe2f9e?auto=format&fit=crop&w=900&q=85" alt="Sparkling berry lemonade">
+              <span class="tag">Bright &amp; sparkling</span>
+            </div>
+            <div class="product-info">
+              <div>
+                <h3>Berry Sparkling Lemonade</h3>
+                <p>Strawberry, lemon &amp; sparkling water</p>
+              </div>
+              <div class="price">$5</div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -2127,20 +2555,6 @@
       </div>
     </section>
 
-    <section class="view story" id="storyView">
-      <div class="shell story-grid">
-        <div class="story-image">
-          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85" alt="Fresh Italian bread loaves">
-        </div>
-        <div class="story-copy">
-          <div class="eyebrow">From our ovens</div>
-          <h2>Big batches. Big stupid.</h2>
-          <p>We believe the best things come from honest ingredients and a little patience. Every loaf, tart, and cake is made by hand, with care and plenty of joy.</p>
-          <a class="btn" href="#about">Meet the Bakers</a>
-        </div>
-      </div>
-    </section>
-
     <section class="view detail-page" id="detailView"></section>
     <section class="view cart-page" id="cartView"></section>
     <section class="view checkout-page" id="checkoutView"></section>
@@ -2166,9 +2580,9 @@
 
     <section class="view review-page" id="reviewsView">
       <div class="shell">
-        <div class="eyebrow">Reviews & examples</div>
+        <div class="eyebrow">Customer feedback</div>
         <h1>Bakery Reviews</h1>
-        <p class="review-intro">Fictional examples are clearly labeled. Customer reviews are shared publicly and disappear 24 hours after submission.</p>
+        <p class="review-intro">Customer reviews are shared publicly and remain visible for 24 hours after submission.</p>
         <div class="review-layout">
           <section class="review-list" aria-labelledby="customerReviewsTitle">
             <h2 id="customerReviewsTitle">Customer Reviews</h2>
@@ -2199,7 +2613,6 @@
             <p class="review-message" id="reviewSubmitMessage" role="status" aria-live="polite"></p>
           </form>
         </div>
-        <p class="review-intro">The fictional example reviews above are permanent and are not real customer testimonials.</p>
       </div>
     </section>
 
@@ -2212,13 +2625,13 @@
           <p>By selecting “I agree and enter,” you agree to these terms for using the Golden Whisk Bakery website.</p>
 
           <h2>Orders and payments</h2>
-          <p>Product listings, prices, and cart totals may change. Orders are not submitted through this website, and payment details are not processed or stored. Do not enter real payment card details.</p>
+          <p>Product listings, prices, availability, and cart totals may change. Orders are subject to confirmation and acceptance. Please contact the bakery if you need to change or cancel an order.</p>
 
           <h2>Products and food information</h2>
-          <p>Product descriptions, images, prices, and ingredient or allergen facts are examples and may not reflect real products. Always contact the bakery directly to confirm ingredients and allergen information before consuming any food.</p>
+          <p>Contact the bakery directly to confirm ingredients, allergens, and dietary information before placing or consuming an order.</p>
 
           <h2>Reviews</h2>
-          <p>Fictional example reviews are clearly labeled. When the shared review service is configured, customer reviews are public and remain visible for 24 hours after submission. Do not include private or sensitive information in a review.</p>
+          <p>Customer reviews are public and remain visible for 24 hours after submission. Do not include private or sensitive information in a review.</p>
 
           <h2>Bread Crumbs rewards</h2>
           <p>Bread Crumbs are earned after a completed checkout at 10 crumbs per dollar spent. Balances and active rewards are stored in this browser and are not shared across browsers.</p>
@@ -2238,16 +2651,16 @@
           <a class="back-link" href="#home">← Back to the bakery</a>
           <div class="eyebrow">Golden Whisk Bakery</div>
           <h1>Privacy Policy</h1>
-          <p>This site does not send order or payment details to a server. Here is what happens when you use it:</p>
+          <p>Here is how information is used when you browse the Golden Whisk website:</p>
 
           <h2>Cart, saved treats, and rewards</h2>
           <p>Your cart, saved treats, Bread Crumbs balance, and active reward are stored in this browser’s local storage so they remain available when you move between pages or reload the site. They are not shared across browsers. You can remove items from your cart, unsave treats, or clear this site’s browser data.</p>
 
           <h2>Review storage</h2>
-          <p>When the shared review service is configured, display names, ratings, review text, and timestamps are sent to Supabase and shown publicly until 24 hours after submission. Expired reviews are hidden; optional scheduled cleanup can delete expired records. Permanent fictional example reviews are stored with the site files.</p>
+          <p>When the shared review service is configured, display names, ratings, review text, and timestamps are sent to Supabase and shown publicly until 24 hours after submission. Expired reviews are hidden; optional scheduled cleanup can delete expired records.</p>
 
           <h2>Checkout information</h2>
-          <p>Information entered into checkout is not transmitted or stored by Golden Whisk, and no payment is taken. Please do not enter real card details.</p>
+          <p>Checkout information is used to prepare and communicate your order. Please review the order details carefully before submission.</p>
 
           <h2>External services</h2>
           <p>Some images and fonts are loaded from Unsplash and Google Fonts. When configured, review submissions and reads are handled by Supabase. These providers may receive standard connection information, such as your IP address, when your browser makes a request. Their own privacy policies apply to those requests.</p>
@@ -2284,13 +2697,12 @@
       <p id="consentDescription">Please review and agree to our Terms of Service to enter the site. Your agreement is requested each time you visit.</p>
       <details class="consent-details">
         <summary>Review Terms of Service</summary>
-        <p>Product listings, prices, and food facts may change. Orders and payments are not processed through this website. Do not enter real card details. Confirm ingredients and allergen information directly with the bakery. Use the site lawfully. Questions: <a href="mailto:screeching.kettle@gmail.com">screeching.kettle@gmail.com</a>.</p>
+        <p>Product listings, prices, availability, and food facts may change. Orders are subject to confirmation. Confirm ingredients and allergen information directly with the bakery. Use the site lawfully. Questions: <a href="mailto:screeching.kettle@gmail.com">screeching.kettle@gmail.com</a>.</p>
       </details>
       <details class="consent-details">
         <summary>Review Privacy Policy</summary>
-        <p>Your cart, saved treats, Bread Crumbs balance, and active reward are stored in this browser’s local storage and are not shared across browsers. When configured, submitted review names, ratings, and text are sent to Supabase and visible publicly for 24 hours. Checkout form data is not transmitted or saved. Images and fonts load from Unsplash and Google Fonts, which receive standard connection information. Email links open your email application. Consent is not saved and will be requested again on each visit.</p>
+        <p>Your cart, saved treats, Bread Crumbs balance, and active reward are stored in this browser’s local storage and are not shared across browsers. When configured, submitted review names, ratings, and text are sent to Supabase and visible publicly for 24 hours. Images and fonts load from Unsplash and Google Fonts, which receive standard connection information. Email links open your email application. Consent is not saved and will be requested again on each visit.</p>
       </details>
-      <p>Checkout details are not sent or stored; please do not enter real card details.</p>
       <div class="consent-actions">
         <button class="btn" type="button" id="acceptTerms" autofocus>I Agree and Enter</button>
         <button class="btn btn-purple" type="button" id="declineTerms">I Do Not Agree</button>
@@ -2306,6 +2718,157 @@
       publishableKey: ""
     };
 
+    const accessibilityDefaults = {
+      theme: "system",
+      textSize: "normal",
+      contrast: false,
+      reducedMotion: false,
+      speaking: false,
+      focusSpeech: false,
+      speechRate: 1
+    };
+
+    let accessibilitySettings = { ...accessibilityDefaults };
+    try {
+      accessibilitySettings = {
+        ...accessibilityDefaults,
+        ...JSON.parse(localStorage.getItem("goldenWhiskAccessibility") || "{}")
+      };
+    } catch (error) {
+      console.warn("Could not restore accessibility settings.", error);
+    }
+
+    let settingsLastFocus = null;
+
+    function saveAccessibilitySettings() {
+      localStorage.setItem("goldenWhiskAccessibility", JSON.stringify(accessibilitySettings));
+    }
+
+    function announceAccessibility(message) {
+      const announcement = document.getElementById("settingsAnnouncement");
+      announcement.textContent = "";
+      window.setTimeout(() => {
+        announcement.textContent = message;
+      }, 20);
+    }
+
+    function applyAccessibilitySettings() {
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const useDark = accessibilitySettings.theme === "dark"
+        || (accessibilitySettings.theme === "system" && systemDark);
+      document.body.classList.toggle("dark-mode", useDark);
+      document.body.classList.toggle("text-large", accessibilitySettings.textSize === "large");
+      document.body.classList.toggle("high-contrast", accessibilitySettings.contrast);
+      document.body.classList.toggle("reduced-motion", accessibilitySettings.reducedMotion);
+
+      document.querySelectorAll("[data-theme-choice]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.themeChoice === accessibilitySettings.theme));
+      });
+      document.querySelectorAll("[data-text-choice]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.textChoice === accessibilitySettings.textSize));
+      });
+      setToggleState("contrastToggle", accessibilitySettings.contrast);
+      setToggleState("motionToggle", accessibilitySettings.reducedMotion);
+      setToggleState("speakingToggle", accessibilitySettings.speaking);
+      setToggleState("focusSpeechToggle", accessibilitySettings.focusSpeech);
+
+      const speechRate = document.getElementById("speechRate");
+      if (speechRate) speechRate.value = String(accessibilitySettings.speechRate);
+      if (!accessibilitySettings.speaking && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function setToggleState(id, active) {
+      const button = document.getElementById(id);
+      if (!button) return;
+      button.setAttribute("aria-pressed", String(active));
+      const indicator = button.querySelector('[aria-hidden="true"]');
+      if (indicator) indicator.textContent = active ? "●" : "◯";
+    }
+
+    function openSettings() {
+      const panel = document.getElementById("settingsPanel");
+      const backdrop = document.getElementById("settingsBackdrop");
+      settingsLastFocus = document.activeElement;
+      panel.hidden = false;
+      backdrop.hidden = false;
+      document.getElementById("settingsButton").setAttribute("aria-expanded", "true");
+      document.getElementById("settingsClose").focus();
+    }
+
+    function closeSettings() {
+      document.getElementById("settingsPanel").hidden = true;
+      document.getElementById("settingsBackdrop").hidden = true;
+      document.getElementById("settingsButton").setAttribute("aria-expanded", "false");
+      if (settingsLastFocus) settingsLastFocus.focus();
+    }
+
+    function formatSpokenPrice(amount) {
+      const dollars = Math.floor(amount);
+      const cents = Math.round((amount - dollars) * 100);
+      const dollarLabel = `${dollars} ${dollars === 1 ? "dollar" : "dollars"}`;
+      return cents
+        ? `${dollarLabel} and ${cents} ${cents === 1 ? "cent" : "cents"}`
+        : dollarLabel;
+    }
+
+    function getSpeechText(element) {
+      if (!element) return "";
+      const productCard = element.closest(".product-card");
+      if (productCard) {
+        const product = products[productCard.dataset.product];
+        const label = element.getAttribute("aria-label") || (element.innerText || element.textContent || "").trim();
+        if (product) return `${label || product.name}. Price: ${formatSpokenPrice(product.price)}.`;
+      }
+
+      const clone = element.cloneNode(true);
+      clone.querySelectorAll(".price, .detail-price").forEach(price => {
+        const amount = Number(price.textContent.replace(/[^0-9.]/g, ""));
+        if (Number.isFinite(amount)) price.textContent = `Price: ${formatSpokenPrice(amount)}.`;
+      });
+      if (clone.matches(".price, .detail-price")) {
+        const amount = Number(clone.textContent.replace(/[^0-9.]/g, ""));
+        if (Number.isFinite(amount)) clone.textContent = `Price: ${formatSpokenPrice(amount)}.`;
+      }
+      const text = clone.innerText || clone.textContent || "";
+      return text.replace(/\s+/g, " ").trim();
+    }
+
+    function speakText(text, explicitRequest = false) {
+      if ((!accessibilitySettings.speaking && !explicitRequest) || !("speechSynthesis" in window)) {
+        document.getElementById("speechStatus").textContent =
+          "Speech synthesis is unavailable in this browser.";
+        return;
+      }
+      if (!text.trim()) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = Number(accessibilitySettings.speechRate) || 1;
+      utterance.onstart = () => {
+        document.getElementById("speechStatus").textContent = "Speaking.";
+      };
+      utterance.onend = () => {
+        document.getElementById("speechStatus").textContent = "Finished speaking.";
+      };
+      utterance.onerror = () => {
+        document.getElementById("speechStatus").textContent = "Speech could not be played.";
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakProductPrice(id) {
+      const product = products[id];
+      if (product) speakText(`Price: ${formatSpokenPrice(product.price)}.`, true);
+    }
+
+    function readActivePage() {
+      const activeView = document.querySelector(".view.active");
+      if (!activeView) return;
+      const text = getSpeechText(activeView);
+      speakText(text);
+    }
+
     const products = {
       "berry-cupcake": {
         name: "Berry Bliss Cupcake",
@@ -2313,7 +2876,7 @@
         short: "Vanilla, berries & cream",
         image: "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=900&q=85",
         description: "A fluffy vanilla cupcake crowned with whipped berry cream and fresh fruit. Sweet, bright, and baked fresh for a seriously good little treat.",
-        facts: [["Calories", "340 kcal"], ["Contains", "Wheat, eggs, dairy"], ["Best with", "Coffee or tea"]]
+        facts: [["Calories", "340 kcal"], ["Protein", "5 g"], ["Carbs", "46 g"], ["Fat", "15 g"], ["Sugar", "29 g"], ["Contains", "Wheat, eggs, dairy"]]
       },
       "butter-croissant": {
         name: "Butter Croissant",
@@ -2321,7 +2884,7 @@
         short: "Flaky, golden & airy",
         image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85",
         description: "A crisp, golden croissant with delicate buttery layers and a soft center. Laminated by hand and baked until beautifully flaky.",
-        facts: [["Calories", "280 kcal"], ["Contains", "Wheat, eggs, dairy"], ["Best with", "A hot latte"]]
+        facts: [["Calories", "280 kcal"], ["Protein", "6 g"], ["Carbs", "27 g"], ["Fat", "17 g"], ["Sugar", "5 g"], ["Contains", "Wheat, eggs, dairy"]]
       },
       "chocolate-cake": {
         name: "Chocolate Celebration",
@@ -2329,7 +2892,7 @@
         short: "Rich cocoa & ganache",
         image: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=900&q=85",
         description: "Our deep chocolate celebration cake with silky ganache and vanilla crumb. Made for birthdays, parties, or any very important Tuesday.",
-        facts: [["Serves", "8-10 people"], ["Contains", "Wheat, eggs, dairy"], ["Lead time", "24 hours"]]
+        facts: [["Calories", "420 kcal"], ["Protein", "6 g"], ["Carbs", "52 g"], ["Fat", "22 g"], ["Sugar", "38 g"], ["Contains", "Wheat, eggs, dairy"]]
       },
       "cinnamon-roll": {
         name: "Cinnamon Cloud Roll",
@@ -2337,7 +2900,7 @@
         short: "Cinnamon, brown sugar & glaze",
         image: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=900&q=85",
         description: "A pillowy cinnamon roll rolled with brown sugar and spice, then finished with our vanilla glaze. Warmed fresh on request.",
-        facts: [["Calories", "410 kcal"], ["Contains", "Wheat, eggs, dairy"], ["Best served", "Warm"]]
+        facts: [["Calories", "410 kcal"], ["Protein", "7 g"], ["Carbs", "58 g"], ["Fat", "16 g"], ["Sugar", "25 g"], ["Contains", "Wheat, eggs, dairy"]]
       },
       "strawberry-tart": {
         name: "Strawberry Garden Tart",
@@ -2345,7 +2908,7 @@
         short: "Vanilla custard & berries",
         image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=85",
         description: "A crisp buttery shell filled with smooth vanilla custard and topped with fresh strawberries. Light, colorful, and made for berry lovers.",
-        facts: [["Calories", "320 kcal"], ["Contains", "Wheat, eggs, dairy"], ["Fresh fruit", "Seasonal"]]
+        facts: [["Calories", "320 kcal"], ["Protein", "5 g"], ["Carbs", "38 g"], ["Fat", "16 g"], ["Sugar", "21 g"], ["Contains", "Wheat, eggs, dairy"]]
       },
       "cookie-box": {
         name: "Midnight Cookie Box",
@@ -2353,7 +2916,7 @@
         short: "Six chocolate chunk cookies",
         image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85",
         description: "Six soft-centered chocolate chunk cookies with crisp golden edges. Packed in a bakery box and perfect for sharing, if you feel generous.",
-        facts: [["Inside", "6 cookies"], ["Contains", "Wheat, eggs, dairy"], ["Texture", "Soft & chewy"]]
+        facts: [["Calories", "180 kcal"], ["Protein", "3 g"], ["Carbs", "24 g"], ["Fat", "9 g"], ["Sugar", "15 g"], ["Contains", "Wheat, eggs, dairy, soy"]]
       },
       "caramel-latte": {
         name: "Golden Caramel Latte",
@@ -2361,7 +2924,7 @@
         short: "Espresso, caramel & milk",
         image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85",
         description: "Double espresso blended with silky milk and golden caramel. Served hot or iced and finished with a caramel drizzle.",
-        facts: [["Size", "16 oz"], ["Caffeine", "Double shot"], ["Options", "Hot or iced"]]
+        facts: [["Calories", "290 kcal"], ["Protein", "8 g"], ["Carbs", "42 g"], ["Fat", "9 g"], ["Sugar", "38 g"], ["Contains", "Dairy"]]
       },
       "berry-smoothie": {
         name: "Berry Whisk Smoothie",
@@ -2369,7 +2932,7 @@
         short: "Berries, banana & yogurt",
         image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=900&q=85",
         description: "A bright blend of strawberries, blueberries, banana, and creamy yogurt. Cold, fruity, and blended fresh to order.",
-        facts: [["Size", "16 oz"], ["Contains", "Dairy"], ["Blended", "Fresh to order"]]
+        facts: [["Calories", "260 kcal"], ["Protein", "8 g"], ["Carbs", "49 g"], ["Fat", "3 g"], ["Sugar", "35 g"], ["Contains", "Dairy"]]
       },
       "hot-chocolate": {
         name: "Cloud Hot Chocolate",
@@ -2377,7 +2940,7 @@
         short: "Dark cocoa & whipped cream",
         image: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=900&q=85",
         description: "Rich dark cocoa melted into warm milk and topped with a soft cloud of whipped cream. Cozy, chocolatey, and deeply comforting.",
-        facts: [["Size", "12 oz"], ["Contains", "Dairy"], ["Top with", "Whipped cream"]]
+        facts: [["Calories", "350 kcal"], ["Protein", "9 g"], ["Carbs", "46 g"], ["Fat", "15 g"], ["Sugar", "39 g"], ["Contains", "Dairy"]]
       },
       "blueberry-muffin": {
         name: "Blueberry Crumble Muffin",
@@ -2385,7 +2948,7 @@
         short: "Blueberries, vanilla & crumb",
         image: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=900&q=85",
         description: "A tender vanilla muffin packed with blueberries and finished with a buttery crumble top. A bright, easygoing morning treat.",
-        facts: [["Contains", "Wheat, eggs, dairy"], ["Inside", "Blueberries"], ["Best with", "Chai or coffee"]]
+        facts: [["Calories", "390 kcal"], ["Protein", "6 g"], ["Carbs", "54 g"], ["Fat", "17 g"], ["Sugar", "27 g"], ["Contains", "Wheat, eggs, dairy"]]
       },
       "lemon-loaf": {
         name: "Lemon Poppyseed Loaf",
@@ -2393,7 +2956,7 @@
         short: "Lemon zest, poppyseed & glaze",
         image: "https://images.unsplash.com/photo-1562440499-64c9a111f713?auto=format&fit=crop&w=900&q=85",
         description: "A soft slice of lemon poppyseed loaf with fresh citrus zest and a delicate lemon glaze. Sweet, tangy, and just right with tea.",
-        facts: [["Contains", "Wheat, eggs, dairy"], ["Flavor", "Lemon & poppyseed"], ["Serving", "One slice"]]
+        facts: [["Calories", "310 kcal"], ["Protein", "4 g"], ["Carbs", "43 g"], ["Fat", "13 g"], ["Sugar", "24 g"], ["Contains", "Wheat, eggs, dairy"]]
       },
       "rosemary-focaccia": {
         name: "Rosemary Focaccia",
@@ -2401,7 +2964,7 @@
         short: "Olive oil, rosemary & sea salt",
         image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85",
         description: "A soft-centered, golden focaccia with olive oil, fragrant rosemary, and a sprinkle of flaky sea salt. Made for sharing or a very good sandwich.",
-        facts: [["Contains", "Wheat"], ["Flavor", "Rosemary & olive oil"], ["Serving", "Shareable loaf"]]
+        facts: [["Calories", "230 kcal"], ["Protein", "6 g"], ["Carbs", "38 g"], ["Fat", "6 g"], ["Sugar", "2 g"], ["Contains", "Wheat"]]
       },
       "almond-danish": {
         name: "Almond Cream Danish",
@@ -2409,7 +2972,7 @@
         short: "Flaky pastry & almond cream",
         image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85",
         description: "Delicate laminated pastry filled with smooth almond cream, baked until golden, and finished with toasted almond slices.",
-        facts: [["Contains", "Wheat, eggs, dairy, almonds"], ["Texture", "Flaky & creamy"], ["Best with", "Cold brew"]]
+        facts: [["Calories", "360 kcal"], ["Protein", "7 g"], ["Carbs", "38 g"], ["Fat", "20 g"], ["Sugar", "13 g"], ["Contains", "Wheat, eggs, dairy, almonds"]]
       },
       "matcha-latte": {
         name: "Emerald Matcha Latte",
@@ -2417,7 +2980,7 @@
         short: "Matcha, milk & a little sweetness",
         image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=85",
         description: "Smooth matcha whisked with milk for an earthy, creamy latte. Available hot or iced with a touch of sweetness.",
-        facts: [["Size", "16 oz"], ["Contains", "Dairy"], ["Caffeine", "Matcha"]]
+        facts: [["Calories", "220 kcal"], ["Protein", "8 g"], ["Carbs", "31 g"], ["Fat", "7 g"], ["Sugar", "24 g"], ["Contains", "Dairy"]]
       },
       "vanilla-chai": {
         name: "Vanilla Spice Chai",
@@ -2425,7 +2988,7 @@
         short: "Black tea, warming spice & milk",
         image: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=85",
         description: "A cozy black tea latte steeped with warming spices and finished with smooth vanilla and steamed milk.",
-        facts: [["Size", "16 oz"], ["Contains", "Dairy"], ["Caffeine", "Black tea"]]
+        facts: [["Calories", "240 kcal"], ["Protein", "9 g"], ["Carbs", "35 g"], ["Fat", "7 g"], ["Sugar", "29 g"], ["Contains", "Dairy"]]
       },
       "vanilla-cold-brew": {
         name: "Vanilla Cold Brew",
@@ -2433,7 +2996,55 @@
         short: "Slow-steeped coffee & vanilla",
         image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=85",
         description: "Coffee steeped slowly for a smooth, mellow finish, poured over ice with a hint of vanilla. Add milk if you like it creamy.",
-        facts: [["Size", "16 oz"], ["Caffeine", "Coffee"], ["Options", "Milk available"]]
+        facts: [["Calories", "180 kcal"], ["Protein", "2 g"], ["Carbs", "24 g"], ["Fat", "7 g"], ["Sugar", "22 g"], ["Contains", "Dairy"]]
+      },
+      "banana-bread": {
+        name: "Honey Banana Bread",
+        price: 5,
+        short: "Ripe banana, honey & walnuts",
+        image: "https://images.unsplash.com/photo-1606502973842-f64bc2788b01?auto=format&fit=crop&w=900&q=85",
+        description: "A moist slice of banana bread sweetened with honey and baked with crunchy walnuts. Toasted or plain, it's a warm afternoon favorite.",
+        facts: [["Calories", "330 kcal"], ["Protein", "6 g"], ["Carbs", "44 g"], ["Fat", "15 g"], ["Sugar", "19 g"], ["Contains", "Wheat, eggs, dairy, walnuts"]]
+      },
+      "cinnamon-sugar-donut": {
+        name: "Cinnamon Sugar Donut",
+        price: 4,
+        short: "Soft dough & cinnamon sugar",
+        image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=85",
+        description: "A soft, freshly fried ring donut tossed in fragrant cinnamon sugar while still warm.",
+        facts: [["Calories", "270 kcal"], ["Protein", "4 g"], ["Carbs", "37 g"], ["Fat", "12 g"], ["Sugar", "16 g"], ["Contains", "Wheat, eggs, dairy"]]
+      },
+      "spinach-feta-pastry": {
+        name: "Spinach Feta Swirl",
+        price: 7,
+        short: "Spinach, feta & flaky pastry",
+        image: "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=900&q=85",
+        description: "Buttery, flaky pastry rolled around tender spinach, tangy feta, herbs, and a little garlic.",
+        facts: [["Calories", "290 kcal"], ["Protein", "9 g"], ["Carbs", "25 g"], ["Fat", "17 g"], ["Sugar", "3 g"], ["Contains", "Wheat, dairy"]]
+      },
+      "peach-iced-tea": {
+        name: "Peach Garden Iced Tea",
+        price: 5,
+        short: "Black tea, peach & citrus",
+        image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=85",
+        description: "Fresh-brewed black tea chilled with peach syrup, lemon, and ice for a crisp, refreshing drink.",
+        facts: [["Calories", "120 kcal"], ["Protein", "0 g"], ["Carbs", "30 g"], ["Fat", "0 g"], ["Sugar", "28 g"], ["Contains", "None"]]
+      },
+      "mocha-frappe": {
+        name: "Chocolate Mocha Frappe",
+        price: 7,
+        short: "Espresso, cocoa & whipped cream",
+        image: "https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=900&q=85",
+        description: "Espresso and rich cocoa blended with ice and milk, finished with whipped cream and chocolate drizzle.",
+        facts: [["Calories", "410 kcal"], ["Protein", "10 g"], ["Carbs", "58 g"], ["Fat", "16 g"], ["Sugar", "49 g"], ["Contains", "Dairy"]]
+      },
+      "berry-lemonade": {
+        name: "Berry Sparkling Lemonade",
+        price: 5,
+        short: "Strawberry, lemon & sparkling water",
+        image: "https://images.unsplash.com/photo-1523677011781-c91d1bbe2f9e?auto=format&fit=crop&w=900&q=85",
+        description: "Fresh strawberry puree shaken with lemon juice and topped with sparkling water for a bright, bubbly refresher.",
+        facts: [["Calories", "140 kcal"], ["Protein", "1 g"], ["Carbs", "35 g"], ["Fat", "0 g"], ["Sugar", "31 g"], ["Contains", "None"]]
       }
     };
 
@@ -2481,7 +3092,13 @@
       "almond-danish": ["vanilla-cold-brew", "matcha-latte"],
       "matcha-latte": ["lemon-loaf", "almond-danish"],
       "vanilla-chai": ["blueberry-muffin", "cinnamon-roll"],
-      "vanilla-cold-brew": ["almond-danish", "blueberry-muffin"]
+      "vanilla-cold-brew": ["almond-danish", "blueberry-muffin"],
+      "banana-bread": ["vanilla-chai", "vanilla-cold-brew"],
+      "cinnamon-sugar-donut": ["hot-chocolate", "caramel-latte"],
+      "spinach-feta-pastry": ["peach-iced-tea", "vanilla-cold-brew"],
+      "peach-iced-tea": ["spinach-feta-pastry", "lemon-loaf"],
+      "mocha-frappe": ["cookie-box", "cinnamon-sugar-donut"],
+      "berry-lemonade": ["strawberry-tart", "spinach-feta-pastry"]
     };
 
     let cart = JSON.parse(localStorage.getItem("goldenWhiskCart") || "{}");
@@ -2504,25 +3121,7 @@
     let directCheckoutId = null;
     let activeMenuCategory = "all";
 
-    const sampleReviews = [
-      {
-        display_name: "Lila Montgomery",
-        rating: 5,
-        review_text: "The cinnamon roll was soft, still warm, and the brown sugar glaze was just the right amount of sweet. I’m already planning my next visit."
-      },
-      {
-        display_name: "Marcus Ellery",
-        rating: 5,
-        review_text: "I grabbed a butter croissant and a caramel latte on my way to work. Both were lovely, and the pastry was perfectly flaky."
-      },
-      {
-        display_name: "Priya Bennett",
-        rating: 4,
-        review_text: "The berry tart was fresh and bright, with really good custard. I’d love to see a slightly bigger slice next time."
-      }
-    ];
-
-    const views = ["homeView", "menuView", "favoritesView", "rewardsView", "storyView", "detailView", "cartView", "checkoutView", "aboutView", "reviewsView", "termsView", "privacyView"];
+    const views = ["homeView", "menuView", "favoritesView", "rewardsView", "detailView", "cartView", "checkoutView", "aboutView", "reviewsView", "termsView", "privacyView"];
 
     function saveCart() {
       localStorage.setItem("goldenWhiskCart", JSON.stringify(cart));
@@ -2669,6 +3268,15 @@
           quickAdd.textContent = "Quick add";
           info.appendChild(quickAdd);
         }
+        if (info && !info.querySelector('[data-action="read-price"]')) {
+          const readPrice = document.createElement("button");
+          readPrice.className = "read-price";
+          readPrice.type = "button";
+          readPrice.dataset.action = "read-price";
+          readPrice.dataset.id = id;
+          readPrice.textContent = "Read price";
+          info.appendChild(readPrice);
+        }
       });
       updateFavoriteButtons();
     }
@@ -2762,15 +3370,14 @@
         && reviewBackendConfig.publishableKey.trim().length > 0;
     }
 
-    function formatReview(review, sample = false) {
+    function formatReview(review) {
       const rating = Number(review.rating);
       const stars = "★".repeat(rating) + "☆".repeat(5 - rating);
-      const submitted = sample ? "" : `
+      const submitted = `
           <time class="review-date" datetime="${escapeHtml(review.created_at)}">Posted ${escapeHtml(new Date(review.created_at).toLocaleString())} · visible for 24 hours</time>`;
 
       return `
-        <article class="review-card${sample ? " sample-review" : ""}">
-          ${sample ? '<span class="review-sample-label">Fictional example · not actual customer feedback</span>' : ""}
+        <article class="review-card">
           <h3>${escapeHtml(review.display_name)}</h3>
           <span class="review-stars" role="img" aria-label="${rating} out of 5 stars">${stars}</span>
           <p>${escapeHtml(review.review_text)}</p>
@@ -2781,10 +3388,7 @@
     function renderReviews() {
       liveReviews = liveReviews.filter(review => new Date(review.expires_at).getTime() > Date.now());
       const customerReviews = document.getElementById("customerReviews");
-      customerReviews.innerHTML = [
-        ...sampleReviews.map(review => formatReview(review, true)),
-        ...liveReviews.map(review => formatReview(review))
-      ].join("");
+      customerReviews.innerHTML = liveReviews.map(review => formatReview(review)).join("");
 
       if (reviewExpiryTimeout) clearTimeout(reviewExpiryTimeout);
       if (liveReviews.length) {
@@ -2794,7 +3398,7 @@
           const feedStatus = document.getElementById("reviewFeedStatus");
           feedStatus.textContent = liveReviews.length
             ? `${liveReviews.length} recent ${liveReviews.length === 1 ? "customer review" : "customer reviews"} shown.`
-            : "No recent customer reviews yet. The fictional examples below are permanent.";
+            : "No recent customer reviews yet.";
         }, Math.max(0, nextExpiry - Date.now()));
       }
     }
@@ -2804,7 +3408,7 @@
       const submitButton = document.querySelector('#reviewForm button[type="submit"]');
 
       if (!isReviewBackendConfigured()) {
-        feedStatus.textContent = "Shared reviews are not connected yet. The fictional examples are shown below; posting is unavailable until Supabase is configured.";
+        feedStatus.textContent = "Customer review submission is currently unavailable.";
         submitButton.disabled = true;
         renderReviews();
         return;
@@ -2833,7 +3437,7 @@
         renderReviews();
         feedStatus.textContent = rows.length
           ? `${rows.length} recent ${rows.length === 1 ? "customer review" : "customer reviews"} shown.`
-          : "No recent customer reviews yet. The fictional examples below are permanent.";
+          : "No recent customer reviews yet.";
       } catch (error) {
         console.error("Could not load shared reviews.", error);
         feedStatus.textContent = "Shared customer reviews could not be loaded. Please try again later.";
@@ -2872,6 +3476,7 @@
                 ${product.facts.map(fact => `<div class="fact"><strong>${fact[0]}</strong><span>${fact[1]}</span></div>`).join("")}
               </div>
               <div class="detail-actions">
+                <button class="btn btn-purple" type="button" data-action="read-price" data-id="${id}">Read price</button>
                 <button class="btn" type="button" data-action="add" data-id="${id}">Add to Cart</button>
                 <button class="btn btn-purple" type="button" data-action="buy" data-id="${id}">Buy Now</button>
                 ${favoriteButtonMarkup(id, true)}
@@ -3025,7 +3630,7 @@
       document.getElementById("checkoutView").innerHTML = `
         <div class="shell">
           <a class="back-link" href="${directId ? `#product/${directId}` : "#cart"}">← Back</a>
-          <h1>Secure Checkout</h1>
+          <h1>Checkout</h1>
           <div class="checkout-layout">
             <form class="payment-form" id="paymentForm">
               <h2>Payment Details</h2>
@@ -3040,9 +3645,8 @@
                 <label>Expiration<input name="expiry" inputmode="numeric" maxlength="5" placeholder="MM/YY" required></label>
                 <label>CVV<input name="cvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123" required></label>
               </div>
-              <button class="btn" type="submit">Pay ${money(checkoutPayableTotal)}</button>
+              <button class="btn" type="submit">Continue to Delivery</button>
               <p class="cart-reward-note">${rewardNotice ? `${escapeHtml(rewardNotice)} ` : ""}Earn ${checkoutCrumbsEarned.toLocaleString()} Bread Crumbs (10 per dollar spent).</p>
-              <p style="margin-top:12px;color:#776b78;font-size:11px;text-align:center;">Demo checkout — no real payment will be taken.</p>
             </form>
             <aside class="summary">
               <h2>Order Summary</h2>
@@ -3058,33 +3662,91 @@
         </div>`;
       showView("checkoutView");
 
+      const orderReward = checkoutReward;
+      const earnedCrumbs = checkoutCrumbsEarned;
+      const isDirectCheckout = Boolean(directCheckoutId);
+
       document.getElementById("paymentForm").addEventListener("submit", event => {
         event.preventDefault();
-        const orderReward = checkoutReward;
-        const earnedCrumbs = checkoutCrumbsEarned;
-        if (!directCheckoutId) {
-          cart = {};
-          saveCart();
-          if (orderReward) {
-            pendingRewardId = null;
-            savePendingReward();
-          }
-        }
-        directCheckoutId = null;
-        checkoutReward = null;
-        breadCrumbs += earnedCrumbs;
-        saveBreadCrumbs();
         document.getElementById("checkoutView").innerHTML = `
+          <div class="shell">
+            <a class="back-link" href="#checkout">← Back to payment details</a>
+            <h1>Delivery Address</h1>
+            <div class="checkout-layout">
+              <form class="payment-form" id="deliveryAddressForm">
+                <h2>Where should we deliver?</h2>
+                <label>Street address
+                  <input name="address" autocomplete="street-address" placeholder="123 Main Street" required>
+                </label>
+                <label>Apartment, suite, or unit (optional)
+                  <input name="addressLine2" autocomplete="address-line2" placeholder="Apt 4B">
+                </label>
+                <div class="field-grid">
+                  <label>City
+                    <input name="city" autocomplete="address-level2" required>
+                  </label>
+                  <label>State
+                    <input name="region" autocomplete="address-level1" required>
+                  </label>
+                </div>
+                <label>ZIP code
+                  <input name="postalCode" autocomplete="postal-code" inputmode="numeric" required>
+                </label>
+                <label>Delivery instructions (optional)
+                  <input name="deliveryInstructions" placeholder="Gate code, drop-off notes, etc.">
+                </label>
+                <button class="btn" type="submit">Submit Delivery Address</button>
+              </form>
+              <aside class="summary">
+                <h2>Order Summary</h2>
+                ${items.map(([id, quantity]) => {
+                  const product = products[id];
+                  return `<div class="summary-row"><span>${product.name} × ${quantity}</span><strong>${money(product.price * quantity)}</strong></div>`;
+                }).join("")}
+                ${checkoutFreeProduct ? `<div class="summary-row"><span>Free reward: ${escapeHtml(checkoutFreeProduct.name)}</span><strong>${money(0)}</strong></div>` : ""}
+                ${discount ? `<div class="summary-row"><span>${escapeHtml(checkoutReward.name)}</span><strong>−${money(discount)}</strong></div>` : ""}
+                <div class="summary-row total"><span>Total</span><strong>${money(checkoutPayableTotal)}</strong></div>
+              </aside>
+            </div>
+          </div>`;
+
+        document.getElementById("deliveryAddressForm").addEventListener("submit", addressEvent => {
+          addressEvent.preventDefault();
+          const formData = new FormData(addressEvent.currentTarget);
+          const address = [
+            String(formData.get("address") || "").trim(),
+            String(formData.get("addressLine2") || "").trim(),
+            String(formData.get("city") || "").trim(),
+            String(formData.get("region") || "").trim(),
+            String(formData.get("postalCode") || "").trim()
+          ].filter(Boolean).join(", ");
+          const arrivalMinutes = 20 + Math.floor(Math.random() * 41);
+
+          if (!isDirectCheckout) {
+            cart = {};
+            saveCart();
+            if (orderReward) {
+              pendingRewardId = null;
+              savePendingReward();
+            }
+          }
+          directCheckoutId = null;
+          checkoutReward = null;
+          breadCrumbs += earnedCrumbs;
+          saveBreadCrumbs();
+          document.getElementById("checkoutView").innerHTML = `
           <div class="shell">
             <div class="success-box">
               <div class="logo-mark">GW</div>
               <h2>Order confirmed!</h2>
-              <p style="margin:12px 0 24px;color:#776b78;">Your pretend bakery treats are all paid for. Thanks for shopping at Golden Whisk!</p>
+              <p style="margin:12px 0 24px;color:#776b78;">Thank you for shopping at Golden Whisk. Your order should arrive in about ${arrivalMinutes} minutes.</p>
+              <p class="cart-reward-note">Delivery address: ${escapeHtml(address)}</p>
               ${orderReward ? `<p class="cart-reward-note">Reward used: ${escapeHtml(orderReward.name)}.</p>` : ""}
               <p class="cart-reward-note">You earned ${earnedCrumbs.toLocaleString()} Bread Crumbs. New balance: ${breadCrumbs.toLocaleString()}.</p>
               <a class="btn" href="#home">Back to the Bakery</a>
             </div>
           </div>`;
+        });
       });
 
       const cardInput = document.querySelector('[name="card"]');
@@ -3112,7 +3774,12 @@
         renderRewards();
         showView("rewardsView");
       }
-      else if (hash === "story") showView("storyView");
+      else if (hash === "story") {
+        showView("homeView");
+        window.setTimeout(() => {
+          document.getElementById("storyView")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 50);
+      }
       else if (hash === "cart") renderCart();
       else if (hash === "checkout") openCheckout();
       else if (hash.startsWith("product/")) openProduct(hash.split("/")[1]);
@@ -3128,6 +3795,14 @@
       else if (hash === "terms") showView("termsView");
       else if (hash === "privacy") showView("privacyView");
       else showView("homeView");
+
+      window.setTimeout(() => {
+        const activeView = document.querySelector(".view.active");
+        const heading = activeView?.querySelector("h1, h2");
+        const pageName = heading ? getSpeechText(heading) : "Golden Whisk Bakery";
+        announceAccessibility(`Page changed: ${pageName}`);
+        if (accessibilitySettings.speaking) speakText(pageName);
+      }, 100);
     }
 
     document.getElementById("reviewForm").addEventListener("submit", async event => {
@@ -3180,6 +3855,117 @@
         submitButton.disabled = false;
       }
     });
+
+    document.getElementById("settingsButton").addEventListener("click", openSettings);
+    document.getElementById("settingsClose").addEventListener("click", closeSettings);
+    document.getElementById("settingsBackdrop").addEventListener("click", closeSettings);
+
+    document.querySelectorAll("[data-theme-choice]").forEach(button => {
+      button.addEventListener("click", () => {
+        accessibilitySettings.theme = button.dataset.themeChoice;
+        saveAccessibilitySettings();
+        applyAccessibilitySettings();
+        announceAccessibility(`${button.textContent} theme selected.`);
+      });
+    });
+
+    document.querySelectorAll("[data-text-choice]").forEach(button => {
+      button.addEventListener("click", () => {
+        accessibilitySettings.textSize = button.dataset.textChoice;
+        saveAccessibilitySettings();
+        applyAccessibilitySettings();
+        announceAccessibility(`${button.textContent} selected.`);
+      });
+    });
+
+    document.getElementById("contrastToggle").addEventListener("click", event => {
+      accessibilitySettings.contrast = !accessibilitySettings.contrast;
+      saveAccessibilitySettings();
+      applyAccessibilitySettings();
+      announceAccessibility(`High contrast ${accessibilitySettings.contrast ? "enabled" : "disabled"}.`);
+    });
+
+    document.getElementById("motionToggle").addEventListener("click", () => {
+      accessibilitySettings.reducedMotion = !accessibilitySettings.reducedMotion;
+      saveAccessibilitySettings();
+      applyAccessibilitySettings();
+      announceAccessibility(`Reduced motion ${accessibilitySettings.reducedMotion ? "enabled" : "disabled"}.`);
+    });
+
+    document.getElementById("speakingToggle").addEventListener("click", () => {
+      accessibilitySettings.speaking = !accessibilitySettings.speaking;
+      saveAccessibilitySettings();
+      applyAccessibilitySettings();
+      announceAccessibility(`Speaking mode ${accessibilitySettings.speaking ? "enabled" : "disabled"}.`);
+      if (accessibilitySettings.speaking) speakText("Speaking mode enabled.");
+    });
+
+    document.getElementById("focusSpeechToggle").addEventListener("click", () => {
+      accessibilitySettings.focusSpeech = !accessibilitySettings.focusSpeech;
+      saveAccessibilitySettings();
+      applyAccessibilitySettings();
+      announceAccessibility(`Focused item speech ${accessibilitySettings.focusSpeech ? "enabled" : "disabled"}.`);
+    });
+
+    document.getElementById("readPageButton").addEventListener("click", () => {
+      accessibilitySettings.speaking = true;
+      saveAccessibilitySettings();
+      applyAccessibilitySettings();
+      readActivePage();
+    });
+
+    document.getElementById("stopSpeechButton").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("speechStatus").textContent = "Speech stopped.";
+      announceAccessibility("Speech stopped.");
+    });
+
+    document.getElementById("speechRate").addEventListener("input", event => {
+      accessibilitySettings.speechRate = Number(event.currentTarget.value);
+      saveAccessibilitySettings();
+      document.getElementById("speechStatus").textContent =
+        `Speaking speed set to ${accessibilitySettings.speechRate.toFixed(1)} times.`;
+    });
+
+    document.getElementById("resetSettingsButton").addEventListener("click", () => {
+      accessibilitySettings = { ...accessibilityDefaults };
+      saveAccessibilitySettings();
+      applyAccessibilitySettings();
+      announceAccessibility("All accessibility settings reset.");
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !document.getElementById("settingsPanel").hidden) {
+        closeSettings();
+      }
+      if (event.key === "Tab" && !document.getElementById("settingsPanel").hidden) {
+        const panel = document.getElementById("settingsPanel");
+        const focusable = Array.from(panel.querySelectorAll("button, input, select, textarea, a[href]"))
+          .filter(element => !element.disabled && !element.hidden);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    document.addEventListener("focusin", event => {
+      if (!accessibilitySettings.speaking || !accessibilitySettings.focusSpeech) return;
+      if (event.target.closest("#settingsPanel")) return;
+      const target = event.target.closest("a, button, input, select, textarea, h1, h2");
+      if (!target) return;
+      const text = getSpeechText(target);
+      if (text) speakText(text);
+    });
+
+    const systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    systemThemeQuery.addEventListener?.("change", applyAccessibilitySettings);
 
     document.getElementById("mobileMenuToggle").addEventListener("click", event => {
       const toggle = event.currentTarget;
@@ -3265,6 +4051,7 @@
         }
       }
       if (addButton?.dataset.action === "buy") openCheckout(addButton.dataset.id);
+      if (addButton?.dataset.action === "read-price") speakProductPrice(addButton.dataset.id);
 
       const cartButton = event.target.closest("[data-cart-action]");
       if (cartButton) {
@@ -3308,6 +4095,7 @@
         "You must agree to the Terms of Service to enter. You can close this page if you do not agree.";
     });
 
+    applyAccessibilitySettings();
     decorateProductCards();
     document.querySelectorAll("#menuView .product-card").forEach((card, index) => {
       card.dataset.featuredOrder = String(index);
