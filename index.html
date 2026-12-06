@@ -1734,6 +1734,20 @@
       color: #fff;
     }
 
+    body.dark-mode #acceptTerms {
+      color: #000;
+    }
+
+    body.dark-mode #declineTerms {
+      background: #3c1834;
+      color: var(--gold);
+    }
+
+    body.dark-mode #declineTerms:hover {
+      background: #291326;
+      color: var(--gold);
+    }
+
     body.dark-mode .fact span,
     body.dark-mode .detail-description,
     body.dark-mode .menu-results,
@@ -4091,8 +4105,7 @@
     });
 
     document.getElementById("declineTerms").addEventListener("click", () => {
-      document.getElementById("consentMessage").textContent =
-        "You must agree to the Terms of Service to enter. You can close this page if you do not agree.";
+      window.location.replace("about:blank");
     });
 
     applyAccessibilitySettings();
