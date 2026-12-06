@@ -299,6 +299,37 @@
       gap: 12px;
     }
 
+    .hero-buttons .btn:not(.btn-purple) {
+      background: #d2a03c;
+      color: #2b2030;
+    }
+
+    .hero-buttons .btn:not(.btn-purple):hover {
+      background: #b98528;
+    }
+
+    .hero-buttons .btn-purple {
+      background: #92506b;
+      color: #fff;
+    }
+
+    .hero-buttons .btn-purple:hover {
+      background: #743c55;
+    }
+
+    body.dark-mode .hero-buttons .btn-purple {
+      background: #70408c;
+      color: #fff;
+    }
+
+    body.dark-mode .hero-buttons .btn-purple:hover {
+      background: #58316e;
+    }
+
+    body.dark-mode .hero-buttons .btn:not(.btn-purple) {
+      color: #4b2463;
+    }
+
     .hero-image {
       position: relative;
       min-height: 610px;
@@ -1688,12 +1719,35 @@
       font-size: 13px;
     }
 
+    .settings-panel form label {
+      display: block;
+      margin: 10px 0 4px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .settings-panel form input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid rgba(89, 48, 110, 0.22);
+      border-radius: 4px;
+      background: var(--cream);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .settings-panel form .setting-action {
+      width: 100%;
+      margin-top: 12px;
+    }
+
     body.dark-mode {
       --cream: #17141a;
       --ink: #f7f1f7;
       --white: #211d25;
-      --purple: #efadd0;
-      --purple-dark: #f2c1d7;
+      --purple: #70408c;
+      --purple-dark: #c09add;
       background: #17141a;
       color: #f7f1f7;
     }
@@ -1717,9 +1771,46 @@
       color: #f7f1f7;
     }
 
+    body.dark-mode .btn {
+      color: #4b2463;
+    }
+
+    body.dark-mode .btn-purple {
+      background: #70408c;
+      color: #fff;
+    }
+
+    body.dark-mode .btn-purple:hover {
+      background: #58316e;
+    }
+
+    body.dark-mode .favorite-action {
+      background: #70408c;
+      color: #fff;
+    }
+
+    body.dark-mode button {
+      color: #2b2030;
+    }
+
+    body.dark-mode .mobile-menu-toggle,
+    body.dark-mode .settings-button,
+    body.dark-mode .filter-button:not(.active) {
+      border-color: #b9aebe;
+      background: #e8e0e9;
+      color: #2b2030;
+    }
+
+    body.dark-mode .favorite-toggle,
+    body.dark-mode .saved-nav-count,
+    body.dark-mode .cart-count {
+      color: #2b2030;
+    }
+
     body.dark-mode .menu-controls,
     body.dark-mode .menu-search input,
     body.dark-mode .menu-sort select,
+    body.dark-mode .settings-panel input,
     body.dark-mode .payment-form input,
     body.dark-mode .review-form input,
     body.dark-mode .review-form select,
@@ -2124,6 +2215,26 @@
         <button class="setting-choice" type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
         <button class="setting-choice" type="button" data-theme-choice="system" aria-pressed="false">System</button>
       </div>
+    </fieldset>
+
+    <fieldset class="settings-group">
+      <legend>Delivery location</legend>
+      <p>Save an address to prefill it during checkout. This location is saved in this browser.</p>
+      <form id="savedLocationForm">
+        <label for="savedLocationAddress">Street address</label>
+        <input id="savedLocationAddress" name="address" autocomplete="street-address" required>
+        <label for="savedLocationAddressLine2">Apartment, suite, or unit (optional)</label>
+        <input id="savedLocationAddressLine2" name="addressLine2" autocomplete="address-line2">
+        <label for="savedLocationCity">City</label>
+        <input id="savedLocationCity" name="city" autocomplete="address-level2" required>
+        <label for="savedLocationRegion">State</label>
+        <input id="savedLocationRegion" name="region" autocomplete="address-level1" required>
+        <label for="savedLocationPostalCode">ZIP code</label>
+        <input id="savedLocationPostalCode" name="postalCode" autocomplete="postal-code" required>
+        <button class="setting-action" type="submit">Save location</button>
+        <button class="setting-action" id="clearSavedLocation" type="button">Clear saved location</button>
+      </form>
+      <p class="setting-status" id="locationStatus" role="status" aria-live="polite"></p>
     </fieldset>
 
     <fieldset class="settings-group">
@@ -2668,7 +2779,7 @@
           <p>Here is how information is used when you browse the Golden Whisk website:</p>
 
           <h2>Cart, saved treats, and rewards</h2>
-          <p>Your cart, saved treats, Bread Crumbs balance, and active reward are stored in this browser’s local storage so they remain available when you move between pages or reload the site. They are not shared across browsers. You can remove items from your cart, unsave treats, or clear this site’s browser data.</p>
+          <p>Your cart, saved treats, delivery location, Bread Crumbs balance, and active reward are stored in this browser’s local storage so they remain available when you move between pages or reload the site. They are not shared across browsers. You can update or remove your delivery location in Settings, remove items from your cart, unsave treats, or clear this site’s browser data.</p>
 
           <h2>Review storage</h2>
           <p>When the shared review service is configured, display names, ratings, review text, and timestamps are sent to Supabase and shown publicly until 24 hours after submission. Expired reviews are hidden; optional scheduled cleanup can delete expired records.</p>
@@ -2715,7 +2826,7 @@
       </details>
       <details class="consent-details">
         <summary>Review Privacy Policy</summary>
-        <p>Your cart, saved treats, Bread Crumbs balance, and active reward are stored in this browser’s local storage and are not shared across browsers. When configured, submitted review names, ratings, and text are sent to Supabase and visible publicly for 24 hours. Images and fonts load from Unsplash and Google Fonts, which receive standard connection information. Email links open your email application. Consent is not saved and will be requested again on each visit.</p>
+        <p>Your cart, saved treats, delivery location, Bread Crumbs balance, and active reward are stored in this browser’s local storage and are not shared across browsers. When configured, submitted review names, ratings, and text are sent to Supabase and visible publicly for 24 hours. Images and fonts load from Unsplash and Google Fonts, which receive standard connection information. Email links open your email application. Consent is not saved and will be requested again on each visit.</p>
       </details>
       <div class="consent-actions">
         <button class="btn" type="button" id="acceptTerms" autofocus>I Agree and Enter</button>
@@ -2750,6 +2861,27 @@
       };
     } catch (error) {
       console.warn("Could not restore accessibility settings.", error);
+    }
+
+    const deliveryLocationStorageKey = "goldenWhiskDeliveryLocation";
+    let savedDeliveryLocation = {
+      address: "",
+      addressLine2: "",
+      city: "",
+      region: "",
+      postalCode: ""
+    };
+    try {
+      const storedLocation = JSON.parse(localStorage.getItem(deliveryLocationStorageKey) || "null");
+      if (storedLocation && typeof storedLocation === "object" && !Array.isArray(storedLocation)) {
+        Object.keys(savedDeliveryLocation).forEach(key => {
+          if (typeof storedLocation[key] === "string") {
+            savedDeliveryLocation[key] = storedLocation[key];
+          }
+        });
+      }
+    } catch (error) {
+      console.warn("Could not restore saved delivery location.", error);
     }
 
     let settingsLastFocus = null;
@@ -2804,6 +2936,10 @@
     function openSettings() {
       const panel = document.getElementById("settingsPanel");
       const backdrop = document.getElementById("settingsBackdrop");
+      const locationForm = document.getElementById("savedLocationForm");
+      Object.entries(savedDeliveryLocation).forEach(([key, value]) => {
+        locationForm.elements[key].value = value;
+      });
       settingsLastFocus = document.activeElement;
       panel.hidden = false;
       backdrop.hidden = false;
@@ -3690,21 +3826,21 @@
               <form class="payment-form" id="deliveryAddressForm">
                 <h2>Where should we deliver?</h2>
                 <label>Street address
-                  <input name="address" autocomplete="street-address" placeholder="123 Main Street" required>
+                  <input name="address" autocomplete="street-address" placeholder="123 Main Street" value="${escapeHtml(savedDeliveryLocation.address)}" required>
                 </label>
                 <label>Apartment, suite, or unit (optional)
-                  <input name="addressLine2" autocomplete="address-line2" placeholder="Apt 4B">
+                  <input name="addressLine2" autocomplete="address-line2" placeholder="Apt 4B" value="${escapeHtml(savedDeliveryLocation.addressLine2)}">
                 </label>
                 <div class="field-grid">
                   <label>City
-                    <input name="city" autocomplete="address-level2" required>
+                    <input name="city" autocomplete="address-level2" value="${escapeHtml(savedDeliveryLocation.city)}" required>
                   </label>
                   <label>State
-                    <input name="region" autocomplete="address-level1" required>
+                    <input name="region" autocomplete="address-level1" value="${escapeHtml(savedDeliveryLocation.region)}" required>
                   </label>
                 </div>
                 <label>ZIP code
-                  <input name="postalCode" autocomplete="postal-code" inputmode="numeric" required>
+                  <input name="postalCode" autocomplete="postal-code" inputmode="numeric" value="${escapeHtml(savedDeliveryLocation.postalCode)}" required>
                 </label>
                 <label>Delivery instructions (optional)
                   <input name="deliveryInstructions" placeholder="Gate code, drop-off notes, etc.">
@@ -3873,6 +4009,43 @@
     document.getElementById("settingsButton").addEventListener("click", openSettings);
     document.getElementById("settingsClose").addEventListener("click", closeSettings);
     document.getElementById("settingsBackdrop").addEventListener("click", closeSettings);
+
+    document.getElementById("savedLocationForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const location = {};
+      Object.keys(savedDeliveryLocation).forEach(key => {
+        location[key] = String(formData.get(key) || "").trim();
+      });
+      try {
+        localStorage.setItem(deliveryLocationStorageKey, JSON.stringify(location));
+        savedDeliveryLocation = location;
+        document.getElementById("locationStatus").textContent = "Delivery location saved in this browser.";
+        announceAccessibility("Delivery location saved.");
+      } catch (error) {
+        console.error("Could not save delivery location.", error);
+        document.getElementById("locationStatus").textContent = "Could not save location. Check browser storage settings and try again.";
+      }
+    });
+
+    document.getElementById("clearSavedLocation").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(deliveryLocationStorageKey);
+        savedDeliveryLocation = {
+          address: "",
+          addressLine2: "",
+          city: "",
+          region: "",
+          postalCode: ""
+        };
+        document.getElementById("savedLocationForm").reset();
+        document.getElementById("locationStatus").textContent = "Saved delivery location cleared.";
+        announceAccessibility("Saved delivery location cleared.");
+      } catch (error) {
+        console.error("Could not clear saved delivery location.", error);
+        document.getElementById("locationStatus").textContent = "Could not clear saved location. Try again.";
+      }
+    });
 
     document.querySelectorAll("[data-theme-choice]").forEach(button => {
       button.addEventListener("click", () => {
